@@ -1,0 +1,6 @@
+pyspark==3.5.7
+numpy
+pandas
+pyarrow
+matplotlib
+rasterio

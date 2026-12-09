@@ -1,0 +1,11 @@
+# Datos generados por el pipeline (se reconstruyen con run_all.sh)
+datos/parquet/
+datos/warehouse/
+metastore_db/
+datos/metastore_db/
+derby.log
+spark-warehouse/
+resultados/modelo_lst/
+resultados/predicciones_test/
+__pycache__/
+*.pyc

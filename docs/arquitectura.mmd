@@ -1,0 +1,26 @@
+flowchart TB
+  subgraph F["Fuente"]
+    GEE["Google Earth Engine<br/>LST mensual (120 bandas)<br/>NDVI mensual (120 bandas)<br/>Altitud (1 banda)"]
+  end
+  subgraph I["1. Ingesta y procesamiento (Spark 3.5)"]
+    R["GeoTIFF<br/>datos/raw"] --> S["Spark: 120 tareas<br/>1 tarea = 1 mes<br/>(rasterio)"]
+    S --> L["Limpieza<br/>-9999 y valores imposibles a null"]
+  end
+  subgraph A["2. Almacenamiento"]
+    P[("Parquet particionado<br/>anio / mes<br/>4.9 M filas")]
+    H[("Tabla Hive<br/>lst_ndvi_mensual")]
+  end
+  subgraph M["3. Análisis y modelo"]
+    E["EDA con Spark SQL"]
+    FE["Variables con ventanas:<br/>rezagos de LST y NDVI,<br/>climatología, estacionalidad"]
+    ML["Spark MLlib<br/>Regresión lineal / RF / GBT<br/>validación temporal"]
+  end
+  subgraph V["4. Visualización"]
+    G["Figuras matplotlib"]
+    D["Dashboard HTML<br/>mapas real / predicha / error"]
+  end
+  GEE --> R
+  L --> P --> H
+  H --> E --> G
+  H --> FE --> ML --> D
+  ML --> G

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard LST Tlaxcala-Puebla</title>
+<style>
+ body {font-family: system-ui, sans-serif; margin: 0; background: #f6f6f3; color: #222;}
+ header {background: #3b2a4a; color: #fff; padding: 18px 24px;}
+ main {max-width: 1150px; margin: auto; padding: 16px;}
+ .cards {display: flex; gap: 12px; flex-wrap: wrap;}
+ .card {background: #fff; border-radius: 10px; padding: 14px 18px; flex: 1; min-width: 160px;
+         box-shadow: 0 1px 3px #0002;}
+ .card b {font-size: 1.6em; display: block;}
+ section {background: #fff; border-radius: 10px; padding: 16px; margin: 16px 0; box-shadow: 0 1px 3px #0002;}
+ img {max-width: 100%;} .grid {display: grid; grid-template-columns: 1fr 1fr; gap: 12px;}
+ table {border-collapse: collapse; width: 100%;} td, th {border-bottom: 1px solid #ddd; padding: 6px; text-align: left;}
+ select {font-size: 1em; padding: 6px;}
+ @media (max-width: 700px) { .grid {grid-template-columns: 1fr;} }
+</style></head><body>
+<header><h1>Predicción de temperatura superficial (LST) — Tlaxcala y Puebla</h1>
+<p>Pipeline de Big Data con Spark: 983,604 predicciones de prueba (2023–2024) sobre 41,050 píxeles de ~1 km.</p></header>
+<main>
+<div class="cards">
+ <div class="card">Modelo final<b>Regresión lineal</b></div>
+ <div class="card">RMSE prueba<b>2.63 °C</b></div>
+ <div class="card">MAE prueba<b>1.96 °C</b></div>
+ <div class="card">R² prueba<b>0.824</b></div>
+</div>
+<section><h2>Mapa por mes: real, predicha y error</h2>
+<select id="mes" onchange="document.getElementById('mapa').src=this.value"><option value="img/mapa_2023_01.png">Ene 2023 (RMSE 0.76 °C)</option><option value="img/mapa_2023_02.png">Feb 2023 (RMSE 1.07 °C)</option><option value="img/mapa_2023_03.png">Mar 2023 (RMSE 0.94 °C)</option><option value="img/mapa_2023_04.png">Abr 2023 (RMSE 2.62 °C)</option><option value="img/mapa_2023_05.png">May 2023 (RMSE 2.22 °C)</option><option value="img/mapa_2023_06.png">Jun 2023 (RMSE 4.87 °C)</option><option value="img/mapa_2023_07.png">Jul 2023 (RMSE 1.68 °C)</option><option value="img/mapa_2023_08.png">Ago 2023 (RMSE 1.48 °C)</option><option value="img/mapa_2023_09.png">Sep 2023 (RMSE 3.43 °C)</option><option value="img/mapa_2023_10.png">Oct 2023 (RMSE 1.41 °C)</option><option value="img/mapa_2023_11.png">Nov 2023 (RMSE 1.37 °C)</option><option value="img/mapa_2023_12.png">Dic 2023 (RMSE 4.43 °C)</option><option value="img/mapa_2024_01.png">Ene 2024 (RMSE 1.56 °C)</option><option value="img/mapa_2024_02.png">Feb 2024 (RMSE 1.45 °C)</option><option value="img/mapa_2024_03.png">Mar 2024 (RMSE 1.29 °C)</option><option value="img/mapa_2024_04.png">Abr 2024 (RMSE 1.13 °C)</option><option value="img/mapa_2024_05.png">May 2024 (RMSE 2.88 °C)</option><option value="img/mapa_2024_06.png">Jun 2024 (RMSE 4.78 °C)</option><option value="img/mapa_2024_07.png">Jul 2024 (RMSE 3.46 °C)</option><option value="img/mapa_2024_08.png">Ago 2024 (RMSE 2.21 °C)</option><option value="img/mapa_2024_09.png">Sep 2024 (RMSE 2.43 °C)</option><option value="img/mapa_2024_10.png">Oct 2024 (RMSE 1.99 °C)</option><option value="img/mapa_2024_11.png">Nov 2024 (RMSE 2.01 °C)</option><option value="img/mapa_2024_12.png">Dic 2024 (RMSE 4.26 °C)</option></select>
+<p><img id="mapa" src="img/mapa_2023_01.png" alt="Mapas del mes seleccionado"></p></section>
+<section><h2>Métricas en prueba (2023–2024)</h2>
+<table><tr><th>Modelo</th><th>RMSE (°C)</th><th>MAE (°C)</th><th>R²</th></tr><tr><td>Regresión lineal (final)</td><td>2.629</td><td>1.960</td><td>0.824</td></tr><tr><td>Base: climatología del píxel</td><td>2.839</td><td>2.147</td><td>0.795</td></tr><tr><td>Base: mismo mes del año anterior</td><td>3.129</td><td>2.336</td><td>0.751</td></tr><tr><td>Base: persistencia (mes anterior)</td><td>3.598</td><td>2.800</td><td>0.671</td></tr></table></section>
+<section><h2>Resultados</h2><div class="grid">
+<img src="img/res_serie_real_vs_pred.png" alt="Serie real vs predicha">
+<img src="img/res_rmse_por_mes.png" alt="RMSE por mes">
+<img src="img/res_mapa_mae.png" alt="Mapa de error">
+<img src="img/res_dispersion.png" alt="Dispersión">
+<img src="img/res_comparacion_modelos.png" alt="Comparación de modelos">
+<img src="img/res_importancia.png" alt="Importancia de variables">
+</div></section>
+<section><h2>Análisis exploratorio</h2><div class="grid">
+<img src="img/eda_mapas_promedio.png" alt="Mapas promedio">
+<img src="img/eda_serie_temporal.png" alt="Serie temporal">
+<img src="img/eda_climatologia.png" alt="Climatología">
+<img src="img/eda_lst_vs_ndvi.png" alt="LST vs NDVI">
+<img src="img/eda_altitud.png" alt="Altitud">
+</div></section>
+<p style="font-size:.85em;color:#666">Datos: temperatura superficial (LST), NDVI mensual y altitud exportados desde Google Earth Engine (2015–2024).</p>
+</main></body></html>
